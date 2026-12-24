@@ -309,6 +309,30 @@
     left: -13.5%;
 }
 
+@media(max-width: 768px) {
+    .timeline {
+        padding-left: 28px;
+    }
+    .timeline::after {
+        left: 8px;
+    }
+    .timeline .box,
+    .timeline .box.right {
+        left: 0;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+    .timeline .box.left::after,
+    .timeline .box.right::after {
+        left: -28px;
+    }
+    .timeline .box.left::before,
+    .timeline .box.right::before {
+        left: -30px;
+        border-color: transparent white transparent transparent;
+    }
+}
+
 /* Skills */
 
 .skillset ul {
@@ -336,6 +360,10 @@
     border-radius: 20px;
     background-color: orange;
     animation: progressbar 2s ease-in-out;
+}
+
+.p-95::before {
+    --width: 95%;
 }
 
 .p-90::before {
@@ -383,15 +411,29 @@
 
 #projects .card {
     color: #000;
-    margin-bottom: 30px;
+    margin-bottom: 0;
 }
 
 #projects .card {
-    transition-duration: 1s;
+    transition: transform 0.2s ease-in-out;
 }
 
 #projects .card:hover {
-    transform: scale(1.17,1.14);
+    transform: translateY(-4px);
+}
+
+#projects .card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+#projects .card-body {
+    min-width: 0;
+}
+
+#projects .card-title,
+#projects .card-text {
+    overflow-wrap: anywhere;
 }
 
 #home.show, #about.show, #skills.show, #projects.show, #contact.show {
